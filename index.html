@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183b4e">
+  <meta name="description" content="Monitor remoto en tiempo real del aula virtual GeoPlay VR (Práctica 3.3).">
+  <title>Monitor remoto · GeoPlay VR</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/monitor.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#principal">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="container-xl d-flex flex-wrap align-items-center gap-3 py-3">
+      <div class="me-auto">
+        <p class="eyebrow mb-1">PRÁCTICA 3.3 · MONITOREO REMOTO</p>
+        <h1 class="h4 mb-0">GeoPlay VR <span class="fw-light">/ Monitor en vivo</span></h1>
+      </div>
+      <ul class="indicadores list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Estado de los servicios">
+        <li class="indicador" id="ind-rest" data-estado="pendiente" title="GET /api/health por Vercel">
+          <span class="punto" aria-hidden="true"></span><span class="nombre">REST</span><span class="valor">…</span>
+        </li>
+        <li class="indicador" id="ind-rds" data-estado="pendiente" title="GET /api/ready: conexión FastAPI → RDS">
+          <span class="punto" aria-hidden="true"></span><span class="nombre">RDS</span><span class="valor">…</span>
+        </li>
+        <li class="indicador" id="ind-wss" data-estado="pendiente" title="WebSocket directo a EC2/Nginx">
+          <span class="punto" aria-hidden="true"></span><span class="nombre">WSS</span><span class="valor">…</span>
+        </li>
+        <li class="indicador" id="ind-vr" data-estado="pendiente" title="Último evento de clasificación confirmado (no es el estado de conexión)">
+          <span class="punto" aria-hidden="true"></span><span class="nombre">Actividad VR</span><span class="valor">…</span>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="principal" class="container-xl py-4">
+    <div id="alerta" class="alert alert-warning d-none" role="alert"></div>
+
+    <section id="vacio" class="estado-vacio d-none" aria-live="polite">
+      <h2 class="h5">Aún no hay intentos registrados</h2>
+      <p class="mb-0">Cuando el aula virtual inicie un intento aparecerá aquí automáticamente.</p>
+    </section>
+
+    <section id="vivo" class="row g-4" aria-labelledby="titulo-vivo">
+      <div class="col-12 col-lg-5">
+        <article class="tarjeta h-100">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+              <h2 id="titulo-vivo" class="eyebrow mb-1">INTENTO MÁS RECIENTE</h2>
+              <p class="h3 mb-0">#<span id="id-intento">—</span></p>
+            </div>
+            <span id="estado" class="badge estado-badge" data-estado="">—</span>
+          </div>
+          <div class="marcador mt-3" aria-live="polite" aria-atomic="true">
+            <span id="aciertos" class="marcador-num">0</span><span class="marcador-total">/ 20</span>
+            <span class="visually-hidden">aciertos</span>
+          </div>
+          <div class="progress progreso-total" role="progressbar" aria-label="Progreso total del intento"
+               aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="barra-total">
+            <div class="progress-bar" style="width:0%"></div>
+          </div>
+          <dl class="metricas mt-4 mb-0">
+            <div><dt>Errores</dt><dd id="errores">0</dd></div>
+            <div><dt>Precisión</dt><dd id="precision">0 %</dd></div>
+            <div><dt>Tiempo</dt><dd id="cronometro" aria-live="off">00:00</dd></div>
+            <div><dt>Inicio</dt><dd id="inicio">—</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="row g-3" id="contenedores" aria-label="Progreso por contenedor"></div>
+        <article class="tarjeta mt-3">
+          <h2 class="eyebrow mb-2">ACTIVIDAD RECIENTE DEL INTENTO</h2>
+          <ol id="actividad" class="actividad list-unstyled mb-0" aria-live="polite"></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="tarjeta mt-4" aria-labelledby="titulo-tabla">
+      <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+        <h2 id="titulo-tabla" class="h5 mb-0">Últimos 10 intentos</h2>
+        <small class="text-secondary">El histórico completo permanece en RDS · horas en tu zona local</small>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <caption class="visually-hidden">Últimos diez intentos ordenados del más reciente al más antiguo</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th><th scope="col">Inicio</th><th scope="col">Aciertos</th>
+              <th scope="col">Errores</th><th scope="col">Precisión</th><th scope="col">Duración</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla"><tr><td colspan="7" class="text-center text-secondary py-4">Cargando…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container-xl pb-4 small text-secondary">
+    Solo lectura · sin cuentas ni datos personales · datos confirmados por RDS ·
+    <span id="ultima-actualizacion">sin datos todavía</span>
+  </footer>
+
+  <template id="tpl-contenedor">
+    <div class="col-6 col-md-3">
+      <article class="contenedor tarjeta h-100">
+        <h3 class="contenedor-nombre"><span class="simbolo" aria-hidden="true"></span><span class="nombre"></span></h3>
+        <p class="contenedor-num mb-1"><span class="aciertos">0</span><span class="total">/ 5</span></p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <div class="progress-bar"></div>
+        </div>
+        <p class="contenedor-detalle mb-0 mt-2"><span class="errores"></span><br><span class="tiempo"></span></p>
+      </article>
+    </div>
+  </template>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

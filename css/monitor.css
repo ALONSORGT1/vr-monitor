@@ -1,0 +1,90 @@
+/* Monitor remoto · paleta del aula (teal, ámbar, coral, violeta) con contraste AA. */
+:root {
+  --tinta: #183b4e;
+  --tinta-suave: #4a6170;
+  --fondo: #f4f1ea;
+  --tarjeta: #ffffff;
+  --borde: #dcd6ca;
+  --ok: #1d7a55;
+  --error: #b3261e;
+  --aviso: #8a5a00;
+  --pendiente: #6b7780;
+  --c-esfera: #1f8a80;
+  --c-cubo: #b26b00;
+  --c-piramide: #c0434e;
+  --c-prisma: #5363b8;
+  --bs-body-color: var(--tinta);
+  --bs-body-bg: var(--fondo);
+  --bs-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body { background: var(--fondo); color: var(--tinta); }
+.skip-link { position: absolute; left: 1rem; top: .5rem; z-index: 10; background: #fff; padding: .5rem 1rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; font-weight: 600; color: var(--tinta-suave); }
+h1, .h3, .h4, .h5 { color: var(--tinta); }
+
+.topbar { background: var(--tarjeta); border-bottom: 1px solid var(--borde); }
+
+.indicador {
+  display: flex; align-items: center; gap: .4rem; padding: .35rem .7rem; border-radius: 999px;
+  border: 1px solid var(--borde); background: var(--fondo); font-size: .82rem; max-width: 100%;
+}
+.indicador .nombre { font-weight: 700; }
+.indicador .valor { color: var(--tinta-suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
+.indicador .punto { width: .6rem; height: .6rem; border-radius: 50%; background: var(--pendiente); flex: none; }
+.indicador[data-estado="ok"] .punto { background: var(--ok); }
+.indicador[data-estado="error"] { border-color: var(--error); }
+.indicador[data-estado="error"] .punto { background: var(--error); }
+.indicador[data-estado="aviso"] .punto { background: #d99a00; }
+
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 1rem; padding: 1.25rem; }
+.estado-vacio { text-align: center; padding: 3rem 1rem; border: 2px dashed var(--borde); border-radius: 1rem; margin-bottom: 1.5rem; }
+
+.marcador { display: flex; align-items: baseline; gap: .4rem; line-height: 1; }
+.marcador-num { font-size: clamp(3.5rem, 10vw, 5.5rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+.marcador-total { font-size: 1.6rem; color: var(--tinta-suave); font-weight: 600; }
+.progreso-total { height: .9rem; margin-top: .75rem; background: #e7e2d7; }
+.progreso-total .progress-bar { background: var(--tinta); }
+
+.metricas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.metricas dt { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); font-weight: 600; }
+.metricas dd { margin: 0; font-size: 1.35rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.estado-badge { font-size: .8rem; padding: .45em .8em; background: var(--pendiente); color: #fff; }
+.estado-badge[data-estado="EN_CURSO"] { background: #0b6e99; }
+.estado-badge[data-estado="FINALIZADO"] { background: var(--ok); }
+.estado-badge[data-estado="CANCELADO"] { background: #5d646a; }
+
+.contenedor { border-top: 5px solid var(--acento, var(--tinta)); }
+.contenedor .progress { height: .55rem; background: #ece7dc; }
+.contenedor .progress-bar { background: var(--acento, var(--tinta)); transition: width .4s ease; }
+.contenedor-nombre { font-size: .95rem; font-weight: 700; display: flex; gap: .4rem; align-items: center; margin-bottom: .5rem; }
+.contenedor-nombre .simbolo { color: var(--acento); font-size: 1.1rem; }
+.contenedor-num { font-size: 2rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.contenedor-num .total { font-size: 1rem; color: var(--tinta-suave); margin-left: .25rem; }
+.contenedor-detalle { font-size: .85rem; color: var(--tinta-suave); }
+.c-esfera { --acento: var(--c-esfera); }
+.c-cubo { --acento: var(--c-cubo); }
+.c-piramide { --acento: var(--c-piramide); }
+.c-prisma { --acento: var(--c-prisma); }
+
+.actividad li { display: flex; gap: .75rem; padding: .35rem 0; border-bottom: 1px solid #eee8dd; font-size: .9rem; }
+.actividad li:last-child { border-bottom: 0; }
+.actividad time { color: var(--tinta-suave); font-variant-numeric: tabular-nums; min-width: 6.5ch; }
+.actividad li.ok span { color: var(--ok); }
+.actividad li.error span { color: var(--error); }
+
+.table { --bs-table-bg: transparent; }
+.table td, .table th { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fila-actual td { background: #e8f1f4 !important; font-weight: 600; }
+
+:focus-visible { outline: 3px solid #0b6e99; outline-offset: 2px; }
+
+@media (max-width: 575.98px) {
+  .indicadores { width: 100%; }
+  .indicador { flex: 1 1 45%; }
+  .indicador .valor { max-width: 14ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
