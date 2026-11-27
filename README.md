@@ -33,4 +33,4 @@ En un host local, `config.js` usa automáticamente `http://127.0.0.1:8000/api` y
 ## Publicar (GitHub Pages)
 1. En `js/config.js` → `PRODUCCION`, sustituye `PROYECTO.vercel.app` y `vr-alumno.duckdns.org`. Usa solo `https://` y `wss://`; si no, aparece Mixed Content.
 2. Crea el repositorio `vr-monitor` y súbelo (`git remote add origin …`, `git push -u origin main`). Activa Pages en Settings → Pages → `main` / root.
-3. Añade `https://USUARIO.github.io` a `ALLOWED_ORIGINS` del backend, sin `/vr-monitor`.
+3. Añade `https://alonsorgt1.github.io` a `ALLOWED_ORIGINS` del backend, sin `/vr-monitor`.
