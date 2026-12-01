@@ -31,6 +31,6 @@ py -m http.server 5500 --bind 127.0.0.1
 En un host local, `config.js` usa automáticamente `http://127.0.0.1:8000/api` y `ws://127.0.0.1:8000/ws/monitor`. Con `?api=prod` usa las URL de producción.
 
 ## Publicar (GitHub Pages)
-1. En `js/config.js` → `PRODUCCION`, sustituye `PROYECTO.vercel.app` (el WSS ya apunta a `geoplay.duckdns.org`). Usa solo `https://` y `wss://`; si no, aparece Mixed Content.
+1. `js/config.js` → `PRODUCCION` ya apunta a `https://vr-proxy-jet.vercel.app/api` y `wss://geoplay.duckdns.org/ws/monitor` (solo `https://`/`wss://`, sin Mixed Content).
 2. Crea el repositorio `vr-monitor` y súbelo (`git remote add origin …`, `git push -u origin main`). Activa Pages en Settings → Pages → `main` / root.
 3. Añade `https://alonsorgt1.github.io` a `ALLOWED_ORIGINS` del backend, sin `/vr-monitor`.

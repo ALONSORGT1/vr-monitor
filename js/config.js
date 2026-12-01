@@ -1,7 +1,7 @@
 // Configuración del monitor. Sin secretos: solo URLs públicas.
-// >>> SUSTITUYE los placeholders antes de publicar en GitHub Pages <<<
+// Producción: REST por el proxy Vercel y WSS directo a Nginx/EC2 (geoplay.duckdns.org).
 const PRODUCCION = {
-  API_BASE: 'https://PROYECTO.vercel.app/api',      // REST vía proxy Vercel (HTTPS)
+  API_BASE: 'https://vr-proxy-jet.vercel.app/api',      // REST vía proxy Vercel (HTTPS)
   WS_URL: 'wss://geoplay.duckdns.org/ws/monitor', // WSS directo a Nginx/EC2 (no pasa por Vercel)
 };
 
