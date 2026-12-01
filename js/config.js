@@ -2,7 +2,7 @@
 // >>> SUSTITUYE los placeholders antes de publicar en GitHub Pages <<<
 const PRODUCCION = {
   API_BASE: 'https://PROYECTO.vercel.app/api',      // REST vía proxy Vercel (HTTPS)
-  WS_URL: 'wss://vr-alumno.duckdns.org/ws/monitor', // WSS directo a Nginx/EC2 (no pasa por Vercel)
+  WS_URL: 'wss://geoplay.duckdns.org/ws/monitor', // WSS directo a Nginx/EC2 (no pasa por Vercel)
 };
 
 // Live Server (http://127.0.0.1:5500) o cualquier host local → backend local.
