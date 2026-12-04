@@ -1,8 +1,8 @@
 // Configuración del monitor. Sin secretos: solo URLs públicas.
-// Producción: REST por el proxy Vercel y WSS directo a Nginx/EC2 (geoplay.duckdns.org).
+// Producción: el mismo dominio publica la API REST y el canal de eventos.
 const PRODUCCION = {
   API_BASE: 'https://vr-proxy-jet.vercel.app/api',      // REST vía proxy Vercel (HTTPS)
-  WS_URL: 'wss://geoplay.duckdns.org/ws/monitor', // WSS directo a Nginx/EC2 (no pasa por Vercel)
+  WS_URL: 'wss://vr-proxy-jet.vercel.app/ws/monitor',
 };
 
 // Live Server (http://127.0.0.1:5500) o cualquier host local → backend local.
